@@ -1,174 +1,79 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfólio - Thais Souza</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #234b78;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-
-        nav {
-            margin-top: 10px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 10px;
-        }
-
-        main {
-            max-width: 800px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-
-        section {
-            background: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 5px;
-        }
-
-        h2 {
-            color: #234b78;
-            margin-bottom: 10px;
-        }
-
-        footer {
-            background: #234b78;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 10px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
-        button {
-            background: #234b78;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            cursor: pointer;
-        }
-
-        @media (max-width: 600px) {
-            nav a {
-                display: inline-block;
-                margin: 5px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Thais Machado, estudante de Ciência da Computação.">
+  <title>Thais Machado | Portfólio</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <header>
-        <h1>Thais Souza</h1>
-        <p>Estudante de Ciência da Computação</p>
+  <header class="topo">
+    <nav class="menu" aria-label="Menu principal">
+      <ul id="lista-menu" class="lista-menu">
+        <li><a href="#sobre">Sobre mim</a></li>
+        <li><a href="#formacao">Formação</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        <nav>
-            <a href="#sobre">Sobre</a>
-            <a href="#formacao">Formação</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#contato">Contato</a>
-        </nav>
-    </header>
+  <main>
+    <section id="sobre" class="secao apresentacao">
+      <h1>Thais Machado</h1>
+      <p class="subtitulo">Cursando Ciência da Computação</p>
+      <p>
+        Sou estudante de Ciência da Computação e atualmente trabalho como Operadora de F&amp;I
+        na Revemar Motocenter. Tenho interesse em tecnologia, inovação e desenvolvimento
+        profissional, buscando constantemente ampliar meus conhecimentos e adquirir novas experiências.
+      </p>
+    </section>
 
-    <main>
+    <section id="formacao" class="secao">
+      <h2>Formação e Cursos</h2>
+      <div class="cartoes">
+        <article class="cartao">
+          <h3>Formação</h3>
+          <p>Bacharelado em Ciência da Computação, com foco em lógica computacional,
+          resolução de problemas, banco de dados e desenvolvimento de software.</p>
+        </article>
+        <article class="cartao">
+          <h3>Cursos</h3>
+          <p>Pacote Office e capacitações em tecnologia, informática, programação
+          e desenvolvimento de sistemas.</p>
+        </article>
+      </div>
+    </section>
 
-        <section id="sobre">
-            <h2>Sobre mim</h2>
-            <p>
-                Sou estudante de Ciência da Computação e trabalho
-                como Operadora de F&I na Revemar Motocenter.
-                Tenho interesse em tecnologia, programação e
-                desenvolvimento de sistemas.
-            </p>
-        </section>
+    <section id="contato" class="secao">
+      <h2>Contato</h2>
+      <form id="form-contato" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" placeholder="Seu nome">
+        <span class="erro" id="erro-nome"></span>
 
-        <section id="formacao">
-            <h2>Formação</h2>
-            <p>Ciência da Computação - Em andamento.</p>
-            <p>Cursos: adicione seus cursos aqui.</p>
-        </section>
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" placeholder="seu@email.com">
+        <span class="erro" id="erro-email"></span>
 
-        <section id="projetos">
-            <h2>Projetos</h2>
-            <p><strong>Bora Estudar:</strong> Aplicativo acadêmico
-            desenvolvido para facilitar o acesso à bonificação estudantil.</p>
-        </section>
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="4" maxlength="300" placeholder="Escreva sua mensagem"></textarea>
+        <small id="contador">0/300</small>
+        <span class="erro" id="erro-mensagem"></span>
 
-        <section id="habilidades">
-            <h2>Habilidades</h2>
-            <p>HTML, CSS, JavaScript, SQL e Pacote Office.</p>
-        </section>
+        <button type="submit" class="btn-enviar">Enviar</button>
+        <p id="retorno" role="status"></p>
+      </form>
+    </section>
+  </main>
 
-        <section id="contato">
-            <h2>Contato</h2>
+  <footer class="rodape">
+    <a href="https://github.com/thaismachado2" target="_blank" rel="noopener">GitHub</a>
+    <p>&copy; <span id="ano"></span> Thais Machado. Todos os direitos reservados.</p>
+  </footer>
 
-            <form id="formulario">
-                <input type="text" id="nome" placeholder="Seu nome" required>
-                <input type="email" id="email" placeholder="Seu e-mail" required>
-                <textarea id="texto" placeholder="Sua mensagem" required></textarea>
-                <button type="submit">Enviar</button>
-                <p id="mensagem" aria-live="polite"></p>
-            </form>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>© <span id="ano"></span> Thais Souza</p>
-    </footer>
-
-    <script>
-        document.getElementById("ano").textContent =
-            new Date().getFullYear();
-
-        document.getElementById("formulario").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            const email = document.getElementById("email").value.trim();
-
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                document.getElementById("mensagem").textContent =
-                    "Digite um e-mail válido.";
-                return;
-            }
-
-            document.getElementById("mensagem").textContent =
-                "Dados preenchidos corretamente!";
-
-            this.reset();
-        });
-    </script>
-
+  <script src="script.js"></script>
 </body>
 </html>
