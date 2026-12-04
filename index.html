@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Thais Souza</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #234b78;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        h2 {
+            color: #234b78;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #234b78;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #234b78;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Thais Souza</h1>
+        <p>Estudante de Ciência da Computação</p>
+
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#formacao">Formação</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="sobre">
+            <h2>Sobre mim</h2>
+            <p>
+                Sou estudante de Ciência da Computação e trabalho
+                como Operadora de F&I na Revemar Motocenter.
+                Tenho interesse em tecnologia, programação e
+                desenvolvimento de sistemas.
+            </p>
+        </section>
+
+        <section id="formacao">
+            <h2>Formação</h2>
+            <p>Ciência da Computação - Em andamento.</p>
+            <p>Cursos: adicione seus cursos aqui.</p>
+        </section>
+
+        <section id="projetos">
+            <h2>Projetos</h2>
+            <p><strong>Bora Estudar:</strong> Aplicativo acadêmico
+            desenvolvido para facilitar o acesso à bonificação estudantil.</p>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades</h2>
+            <p>HTML, CSS, JavaScript, SQL e Pacote Office.</p>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+
+            <form id="formulario">
+                <input type="text" id="nome" placeholder="Seu nome" required>
+                <input type="email" id="email" placeholder="Seu e-mail" required>
+                <textarea id="texto" placeholder="Sua mensagem" required></textarea>
+                <button type="submit">Enviar</button>
+                <p id="mensagem" aria-live="polite"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© <span id="ano"></span> Thais Souza</p>
+    </footer>
+
+    <script>
+        document.getElementById("ano").textContent =
+            new Date().getFullYear();
+
+        document.getElementById("formulario").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById("mensagem").textContent =
+                    "Digite um e-mail válido.";
+                return;
+            }
+
+            document.getElementById("mensagem").textContent =
+                "Dados preenchidos corretamente!";
+
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
